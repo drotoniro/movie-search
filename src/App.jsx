@@ -40,6 +40,15 @@ function App() {
     });
   };
 
+  const clearHistory = () => {
+    setHistory([]);
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+    } catch {
+      // Игнорируем ошибки localStorage
+    }
+  };
+
   const fetchMovies = useCallback(async (searchQuery, pageNumber = 1) => {
     const trimmed = searchQuery.trim();
     if (!trimmed) {
@@ -183,6 +192,13 @@ function App() {
               {item}
             </button>
           ))}
+          <button
+            type="button"
+            className="history-clear"
+            onClick={clearHistory}
+          >
+            Очистить историю
+          </button>
         </div>
       )}
 
